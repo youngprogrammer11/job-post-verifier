@@ -4,31 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Job Post Verifier</title>
-<link rel="stylesheet" href="public/styles.css?v=2">
+<link rel="stylesheet" href="public/styles.css?v=3">
 </head>
 <body>
 <main>
-  <header>
-    <h1>Job Post Verifier</h1>
-    <p class="tagline">Paste a job post. Get a verdict you can trust: Apply, Apply with caution, or Avoid, with the exact phrases that prove it.</p>
-    <p class="sub">23 rules from real Canada LMIA and Estonia job hunting. It never invents salary, permit support or employer details that are not in the post.</p>
+  <header class="hero">
+    <span class="badge">Team Olatech &middot; Agent Stack 48</span>
+    <h1>Is this job post <span class="accent">real?</span></h1>
+    <p class="tagline">Paste a job post you received. We will check it gently and tell you plainly: apply, ask one question first, or walk away.</p>
+    <p class="sub">Built from real Canada LMIA and Estonia job hunting. We only judge what the post itself says, and we show you the exact phrases behind every warning.</p>
   </header>
 
   <section class="card">
     <div class="test-row">
-      <span>Try a test post:</span>
-      <button type="button" data-test="genuine">Genuine</button>
-      <button type="button" data-test="suspicious">Suspicious</button>
-      <button type="button" data-test="scam">Clear scam</button>
+      <span class="hint">New here? Try one of these example posts first:</span>
+      <button type="button" class="test" data-test="genuine"><strong>A genuine post</strong><span>Looks like a real farm job</span></button>
+      <button type="button" class="test" data-test="suspicious"><strong>A suspicious post</strong><span>Polished, but something feels off</span></button>
+      <button type="button" class="test" data-test="scam"><strong>A clear scam</strong><span>The kind that takes your money</span></button>
     </div>
 
     <label for="post">Job post</label>
     <textarea id="post" rows="14" placeholder="Paste the full job post here, exactly as you received it."></textarea>
 
-    <label for="profile">Your short profile (optional)</label>
+    <label for="profile">A little about you <span class="optional">(optional, helps us check fit)</span></label>
     <textarea id="profile" rows="3" placeholder="Example: Based in Nigeria, need LMIA sponsorship, can relocate, 2 years farm work."></textarea>
 
-    <button type="button" id="check" class="primary">Check this post</button>
+    <button type="button" id="check" class="primary">Check this post for me</button>
     <p id="error" class="error" role="alert"></p>
   </section>
 
@@ -38,8 +39,8 @@
     <p>Built by Team Olatech for Agent Stack 48. A verdict is a guide, not a guarantee: always verify the employer on an official board before you send documents, and never pay a fee to apply.</p>
   </footer>
 </main>
-<script src="lib/verifier.js?v=2"></script>
-<script src="lib/test-posts.js?v=2"></script>
-<script src="public/app.js?v=2"></script>
+<script src="lib/verifier.js?v=3"></script>
+<script src="lib/test-posts.js?v=3"></script>
+<script src="public/app.js?v=3"></script>
 </body>
 </html>

@@ -34,7 +34,7 @@ function escapeHtml(value) {
 function flagHtml(flag) {
   const quote = flag.quote ? `<blockquote>&ldquo;${escapeHtml(flag.quote)}&rdquo;</blockquote>` : '';
   return `<div class="flag flag-${escapeHtml(flag.severity)}">
-    <span class="rule">${escapeHtml(flag.rule)}: ${escapeHtml(flag.title)}</span>
+    <span class="rule">${escapeHtml(flag.title)}</span> <span class="code">${escapeHtml(flag.rule)}</span>
     ${quote}
     <p>${escapeHtml(flag.why)}</p>
   </div>`;
@@ -70,12 +70,26 @@ document.getElementById('check').addEventListener('click', async () => {
       if (!response.ok) throw new Error(data.error || 'Check failed.');
     }
 
-    const verdictClass = data.verdict === 'Apply' ? 'verdict-apply'
-      : data.verdict === 'Avoid' ? 'verdict-avoid' : 'verdict-caution';
+    const kind = data.verdict === 'Apply' ? 'apply' : data.verdict === 'Avoid' ? 'avoid' : 'caution';
+    const friendly = { apply: 'This looks genuine', caution: 'Check one thing first', avoid: 'Walk away from this one' }[kind];
+    const worries = data.hard.length + data.cautions.length;
+    const summary = kind === 'apply'
+      ? `Good news. We found ${data.positives.length} good sign${data.positives.length === 1 ? '' : 's'} and nothing that worried us.`
+      : kind === 'avoid'
+        ? `We found ${data.hard.length} serious warning sign${data.hard.length === 1 ? '' : 's'} in this post. Please do not pay anything or send documents.`
+        : `This might be real, but ${worries} thing${worries === 1 ? '' : 's'} made us pause. One clear answer from the employer would settle it.`;
+    const trust = Math.max(4, Math.min(96, 55 + data.positives.length * 9 - data.hard.length * 22 - data.cautions.length * 8 - data.missing.length * 3));
+    const trustColour = kind === 'apply' ? '#177245' : kind === 'avoid' ? '#b42318' : '#d97706';
 
     resultBox.innerHTML = `
-      <p class="verdict ${verdictClass}">${escapeHtml(data.verdict)}</p>
-      <p class="next-step">${escapeHtml(data.nextStep)}</p>
+      <div class="verdict-banner ${kind}">
+        <p class="verdict verdict-${kind}">${escapeHtml(data.verdict)}</p>
+        <p class="summary"><strong>${friendly}.</strong> ${summary}</p>
+        <p class="next-step">${escapeHtml(data.nextStep)}</p>
+        <div class="meter"><div style="width:${trust}%;background:${trustColour}"></div></div>
+        <p class="meter-label">How much this post earned our trust: ${trust} out of 100, based only on what the post itself says.</p>
+      </div>
+      <h2>What the post actually says</h2>
       <div class="facts">
         ${factHtml('Role', data.facts.role)}
         ${factHtml('Location', data.facts.location)}
@@ -84,11 +98,11 @@ document.getElementById('check').addEventListener('click', async () => {
         ${factHtml('Closing date', data.facts.closingDate)}
         ${factHtml('Posting reference', data.facts.postingReference)}
       </div>
-      ${sectionHtml('Hard rules fired', data.hard)}
-      ${sectionHtml('Fit for your profile', data.fit)}
-      ${sectionHtml('Caution rules fired', data.cautions)}
-      ${sectionHtml('Missing information', data.missing)}
-      ${sectionHtml('Positive signals', data.positives)}
+      ${sectionHtml('Why we are worried', data.hard)}
+      ${sectionHtml('Fit for you', data.fit)}
+      ${sectionHtml('Things worth checking', data.cautions)}
+      ${sectionHtml('What the post did not tell us', data.missing)}
+      ${sectionHtml('Good signs we liked', data.positives)}
     `;
     resultBox.classList.remove('hidden');
     resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
