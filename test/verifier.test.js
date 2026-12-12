@@ -97,6 +97,32 @@ test('genuine but locals-only job is Avoid for a profile needing sponsorship (F1
   assert.ok(rules(r.fit).includes('F1'));
 });
 
+test('real Job Bank wording is recognised, not treated as missing', () => {
+  // Format taken from a live Job Bank dairy farm posting checked 11 Dec 2026:
+  // pay, LMIA, source number and closing date all use Job Bank phrasing.
+  const post = [
+    'dairy farm worker - Mayfield, PE',
+    'Location Mayfield, PE C0A 1N0',
+    'Salary 17.60 hourly / 44 hours per week',
+    'Terms of employment Term or contract Full time',
+    'Source Job Bank #3709056',
+    'Labour Market Impact Assessment (LMIA) requested',
+    'Responsibilities: Milk cows, Feed and tend animals, Perform general farm duties',
+    'Who can apply: other candidates, with or without a valid Canadian work permit',
+    'Advertised until 2026-12-21',
+  ].join('\n');
+  const r = checkPost(post);
+  assert.equal(r.verdict, 'Apply');
+  assert.match(r.facts.salary, /17\.60 hourly/);
+  assert.match(r.facts.permitStatus, /LMIA\) requested/i);
+  assert.match(r.facts.postingReference, /3709056/);
+  assert.match(r.facts.closingDate, /2026-12-21/);
+  assert.deepEqual(rules(r.missing), []);
+  for (const rule of ['P1', 'P2', 'P3']) {
+    assert.ok(rules(r.positives).includes(rule), `expected ${rule} to fire`);
+  }
+});
+
 test('extraction never invents: bare post reports Not stated facts as null', () => {
   const r = checkPost('Workers needed. Contact us.');
   assert.equal(r.facts.salary, null);
