@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f2e7"/>
+  <circle cx="1080" cy="60" r="260" fill="#d9f2e2"/>
+  <circle cx="90" cy="580" r="220" fill="#ffe9c7"/>
+  <text x="80" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#6b6154">Team Olatech · Agent Stack 48</text>
+  <text x="80" y="235" font-family="Segoe UI, Arial, sans-serif" font-size="92" font-weight="800" fill="#221c15">Is this job post</text>
+  <text x="80" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="92" font-weight="800" fill="#177245">real?</text>
+  <text x="80" y="415" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#44403c">Paste a job post. Get Apply, Apply with caution, or Avoid,</text>
+  <text x="80" y="462" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#44403c">with the exact phrases that prove it.</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700">
+    <rect x="80" y="510" width="170" height="58" rx="29" fill="#e7f6ec" stroke="#177245" stroke-width="2"/>
+    <text x="118" y="549" fill="#177245">Apply</text>
+    <rect x="275" y="510" width="300" height="58" rx="29" fill="#fdf3e0" stroke="#b45309" stroke-width="2"/>
+    <text x="312" y="549" fill="#b45309">Apply with caution</text>
+    <rect x="600" y="510" width="170" height="58" rx="29" fill="#fdecea" stroke="#b42318" stroke-width="2"/>
+    <text x="643" y="549" fill="#b42318">Avoid</text>
+  </g>
+</svg>

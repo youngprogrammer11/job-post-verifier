@@ -83,3 +83,21 @@ h2 { font-size: 1.08rem; margin: 24px 0 10px; }
 .flag p { margin: 4px 0 0; color: #44403c; }
 footer { color: var(--muted); font-size: .92rem; text-align: center; }
 @media (max-width: 560px) { .card { padding: 18px; } main { padding-top: 26px; } }
+
+/* Saturday polish: phone width, keyboard focus, reduced motion */
+button.test:focus-visible, button.primary:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.flag blockquote, .fact strong, .next-step { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  main { padding: 22px 12px 40px; }
+  .card { padding: 16px; border-radius: 18px; }
+  .test-row { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .verdict { font-size: 1.55rem; }
+  .tagline { font-size: 1.05rem; }
+  textarea { font-size: 16px; } /* stops phone browsers zooming on focus */
+}
+@media (max-width: 380px) { .facts { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  button.test, button.primary, .meter > div { transition: none; }
+  button.test:hover, button.primary:hover { transform: none; }
+}

@@ -129,3 +129,61 @@ test('extraction never invents: bare post reports Not stated facts as null', () 
   assert.equal(r.facts.permitStatus, null);
   assert.equal(r.verdict, 'Apply with caution');
 });
+
+test('Creston Job Bank title line: fruit farming labourer role is extracted', () => {
+  // Shape of the real Creston posting checked Sat 12 Dec 2026
+  // (Source Job Bank #3735121), which returned role null before this fix.
+  const post = [
+    'fruit farming labourer - Creston, BC',
+    'Location Creston, BC',
+    'Salary 17.85 hourly / 40 hours per week',
+    'Terms of employment Seasonal employment Full time',
+    'Source Job Bank #3735121',
+    'Labour Market Impact Assessment (LMIA) requested',
+    'Responsibilities: Pick row and orchard crops, Sort and pack fruit',
+    'Experience: Will train',
+    'Who can apply: other candidates, with or without a valid Canadian work permit',
+    'Advertised until 2026-12-28',
+  ].join('\n');
+  const r = checkPost(post);
+  assert.equal(r.facts.role, 'fruit farming labourer');
+  assert.match(r.facts.location, /Creston/);
+  assert.match(r.facts.salary, /17\.85 hourly/);
+  assert.equal(r.verdict, 'Apply');
+  assert.deepEqual(rules(r.hard), []);
+  assert.deepEqual(rules(r.cautions), []);
+  assert.deepEqual(rules(r.missing), []);
+});
+
+test('Lower Knoxford general farm worker title line is extracted', () => {
+  // Shape of the real Lower Knoxford posting checked Sat 12 Dec 2026
+  // (Source Job Bank #3722860).
+  const post = [
+    'general farm worker - Lower Knoxford, NB',
+    'Location Lower Knoxford, NB',
+    'Salary 16.50 hourly / 44 hours per week',
+    'Source Job Bank #3722860',
+    'Labour Market Impact Assessment (LMIA) requested',
+    'Responsibilities: Feed and tend animals, Perform general farm duties',
+    'Who can apply: other candidates, with or without a valid Canadian work permit',
+    'Advertised until 2026-12-24',
+  ].join('\n');
+  const r = checkPost(post);
+  assert.equal(r.facts.role, 'general farm worker');
+  assert.match(r.facts.location, /Lower Knoxford/);
+  assert.equal(r.verdict, 'Apply');
+});
+
+test('F2 experience fit fires only when both sides state years', () => {
+  const post = `Farm Worker, Kelowna, British Columbia, Canada. Wage CAD 18.25 per hour, 40 hours per week. ` +
+    `Duties: pick and pack fruit. Experience: 3 years to less than 5 years. ` +
+    `LMIA status: LMIA approved. Job Bank posting #1234567. Closing date: 21 December 2026. ` +
+    `Interviews by phone. Small Farm Ltd, 100 Orchard Road, Kelowna, BC.`;
+  const gap = checkPost(post, 'Based in Nigeria, need LMIA sponsorship, can relocate, 1 year farm work.');
+  assert.ok(rules(gap.fit).includes('F2'));
+  assert.equal(gap.verdict, 'Apply with caution');
+  const fits = checkPost(post, 'Based in Nigeria, need LMIA sponsorship, can relocate, 4 years farm work.');
+  assert.ok(!rules(fits.fit).includes('F2'));
+  const unstated = checkPost(post, 'Based in Nigeria, need LMIA sponsorship, can relocate.');
+  assert.ok(!rules(unstated.fit).includes('F2'));
+});
