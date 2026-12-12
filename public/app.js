@@ -94,7 +94,7 @@ document.getElementById('check').addEventListener('click', async () => {
         ${factHtml('Role', data.facts.role)}
         ${factHtml('Location', data.facts.location)}
         ${factHtml('Salary as stated', data.facts.salary)}
-        ${factHtml('LMIA / permit as stated', data.facts.permitStatus)}
+        ${factHtml('Work permit / sponsorship as stated', data.facts.permitStatus)}
         ${factHtml('Experience as stated', data.facts.experienceRequired)}
         ${factHtml('Closing date', data.facts.closingDate)}
         ${factHtml('Posting reference', data.facts.postingReference)}
