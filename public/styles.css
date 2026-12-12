@@ -101,3 +101,36 @@ button.test:focus-visible, button.primary:focus-visible { outline: 3px solid var
   button.test, button.primary, .meter > div { transition: none; }
   button.test:hover, button.primary:hover { transform: none; }
 }
+
+/* Dynamics v1, from the new design skills: motion with restraint */
+@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.97) translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes gradient-shift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.hero { animation: rise-in .6s ease both; }
+.card { animation: rise-in .6s ease .12s both; }
+h1 .accent {
+  background: linear-gradient(90deg, #177245, #2ea36b, #b45309, #177245);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: gradient-shift 7s ease infinite;
+}
+button.test:active, button.primary:active { transform: scale(.98); }
+button.primary { position: relative; overflow: hidden; }
+button.primary::after {
+  content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,.35), transparent);
+  transform: skewX(-20deg); transition: left .55s ease;
+}
+button.primary:hover::after { left: 130%; }
+button:focus-visible, textarea:focus-visible { outline: 3px solid rgba(23,114,69,.45); outline-offset: 2px; }
+.verdict-banner { animation: pop-in .45s ease both; }
+.flag, .fact { animation: rise-in .45s ease both; }
+.flag:nth-of-type(2), .fact:nth-of-type(2) { animation-delay: .05s; }
+.flag:nth-of-type(3), .fact:nth-of-type(3) { animation-delay: .1s; }
+.flag:nth-of-type(4), .fact:nth-of-type(4) { animation-delay: .15s; }
+.flag:nth-of-type(5), .fact:nth-of-type(5) { animation-delay: .2s; }
+.flag:nth-of-type(6), .fact:nth-of-type(6) { animation-delay: .25s; }
+.meter > div { transition: width .9s cubic-bezier(.22,1,.36,1); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
