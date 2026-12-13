@@ -32,9 +32,9 @@ npm test
 
 ## How to use it
 
-1. Paste a job post, exactly as you received it. Or click one of the three built-in test posts: Genuine, Suspicious, Clear scam.
+1. Paste a job post, exactly as you received it. Or click one of the three example posts: A genuine post, A suspicious post, A clear scam.
 2. Optionally add a short profile of yourself, for example: "Based in Lagos, open to remote or relocation, need visa sponsorship, 3 years customer support."
-3. Click **Check this post**.
+3. Click **Check this post for me**.
 
 You get one verdict, the extracted facts exactly as stated in the post (role, location, salary, work permit or sponsorship status, closing date, posting reference), every rule that fired with the exact phrase that triggered it, the missing information, the positive signals, and one named next step. For a suspicious post, that next step is the single best question to ask the employer.
 
